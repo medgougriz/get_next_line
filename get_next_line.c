@@ -16,15 +16,34 @@ char *get_next_line(int fd)
 {
 	ssize_t	bytes;
 	char *line;
-	char buffer[2];
+	char *buffer;
+	char *tmp;
 
 	line = NULL;
 	if (fd < 0)
 		return(NULL);
+	buffer = malloc(2);
+	if (!buffer)
+		return (NULL);
 	buffer[1] = '\0';
-	bytes = read(fd, buffer, 1);
-	while ((buffer[1] != '\n') && bytes > 0)
+	buffer[0] = '\0';
+	bytes = 1;
+	while ((buffer[0] != '\n') && bytes > 0)
 	{
-		line = malloc(bytes);
+		bytes = read(fd, buffer, 1);
+		if (bytes <= 0)
+		{
+			if (bytes < 0)
+			{
+				free(line);
+				line = NULL;
+			}
+			break;
+		}
+		tmp = line;
+		line = ft_strjoin(line, buffer);
+		free(tmp);
 	}
+	free(buffer);
+	return (line);
 }

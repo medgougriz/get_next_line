@@ -12,18 +12,79 @@
 
 #include "get_next_line.h"
 
-char *strjoin(char *s1, char *s2)
+size_t	ft_strlen(const char *s)
 {
 	size_t	i;
 
-
-	char *p;
 	i = 0;
+	if (!s)
+		return (0);
+	while (s[i])
+	{
+		i++;
+	}
+	return (i);
+}
+
+char *ft_strdup(const char *s)
+{
+	char *p;
+	size_t	len;
+
+	if (!s)
+		return (NULL);
+	len = ft_strlen(s);
+	p = malloc((len * sizeof(char)) + 1);
+	if (!p)
+		return (NULL);
+	p[len] = '\0';
+	while (len != 0)
+	{
+		len--;
+		p[len] = s[len];
+	}
+	return (p);
+}
+
+static char *ft_add(char *p, char *s1, char *s2)
+{
+	size_t	i;
+	size_t	j;
+
+	i = 0;
+	j = 0;
+	while (s1[j])
+	{
+		p[i] = s1[j];
+		i++;
+		j++;
+	}
+	j = 0;
+	while (s2[j])
+	{
+		p[i] = s2[j];
+		i++;
+		j++;
+	}
+	p[i] = '\0';
+	return (p);
+}
+
+char *ft_strjoin(char *s1, char *s2)
+{
+	size_t	len;
+	char *p;
+
 	if (!s1)
 		return(ft_strdup(s2));
 	if (!s2)
 		return(ft_strdup(s1));
-	if (!s1 || !s2)
+	if (!s1 && !s2)
 		return (NULL);
+	len = ft_strlen(s1) + ft_strlen(s2);
+	p = malloc(((len) * sizeof(char) + 1));
+	if (!p)
+		return (NULL);
+	return (ft_add(p, s1, s2));
 }
 
