@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:43:19 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/19 18:35:39 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/23 17:04:15 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,11 @@
 
 #include <stdlib.h>
 #include <unistd.h>
+
+#ifndef BUFFER_SIZE
+#define BUFFER_SIZE 42 //4096 reding par cash;
+
+#endif
 
 char *ft_strjoin(char *s1, char *s2);
 char *get_next_line(int fd);

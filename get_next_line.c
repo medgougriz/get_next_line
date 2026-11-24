@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:36:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/19 18:35:44 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/24 15:49:57 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,23 @@
 
 char *get_next_line(int fd)
 {
+	static char *rest;
 	ssize_t	bytes;
 	char *line;
 	char *buffer;
 	char *tmp;
 
 	line = NULL;
-	if (fd < 0)
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return(NULL);
-	buffer = malloc(2);
+	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
 		return (NULL);
-	buffer[1] = '\0';
 	buffer[0] = '\0';
 	bytes = 1;
-	while ((buffer[0] != '\n') && bytes > 0)
+	while (bytes > 0 && !ft_find(rest, '\n'));
 	{
-		bytes = read(fd, buffer, 1);
+		bytes = read(fd, buffer, BUFFER_SIZE);
 		if (bytes <= 0)
 		{
 			if (bytes < 0)
@@ -40,6 +40,7 @@ char *get_next_line(int fd)
 			}
 			break;
 		}
+		buffer[bytes] = '\0';
 		tmp = line;
 		line = ft_strjoin(line, buffer);
 		free(tmp);

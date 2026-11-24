@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:40:23 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/19 18:35:37 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/24 15:51:16 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,4 +87,18 @@ char *ft_strjoin(char *s1, char *s2)
 		return (NULL);
 	return (ft_add(p, s1, s2));
 }
+int ft_find(const char *s, char c)
+{
+	size_t	i;
 
+	i = 0;
+	if (!s)
+		return (0);
+	while (s[i])
+	{
+		if (s[i] == c)
+			return (1);
+		i++;
+	}
+	return (0);
+}
