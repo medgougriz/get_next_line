@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:40:23 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/24 15:51:16 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/24 18:38:18 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ char *ft_strjoin(char *s1, char *s2)
 		return (NULL);
 	return (ft_add(p, s1, s2));
 }
-int ft_find(const char *s, char c)
+int ft_find(const char *s, const char c)
 {
 	size_t	i;
 
@@ -101,4 +101,32 @@ int ft_find(const char *s, char c)
 		i++;
 	}
 	return (0);
+}
+
+char *ft_strnewline(const char *s)
+{
+	char *p;
+	size_t	i;
+	size_t	j;
+
+	if (!s || s[0] == '\0')
+		return (NULL);
+	i = 0;
+	while (s[i] && s[i] != '\n')
+	{
+		i++;
+	}
+	if (s[i] == '\n')
+		i++;
+	p = malloc((i * sizeof(char))+ 1);
+	if (!p)
+		return (NULL);
+	j = 0;
+	while (j < i)
+	{
+		p[j] = s[j];
+		j++;
+	}
+	p[j] = '\0';
+	return (p);
 }
