@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:36:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/24 18:32:22 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/24 18:55:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,5 +50,6 @@ char *get_next_line(int fd)
 	}
 	free(buffer);
 	line = ft_strnewline(rest);
+	rest = ft_newrest(rest);
 	return (line);
 }
