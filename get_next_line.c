@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:36:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/25 20:03:07 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/26 20:26:22 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ char *ft_newrest(char *s)
 	return (p);
 }
 
-char *ft_free(char *rest, char *buffer)
+char *ft_free(char **rest, char **buffer)
 {
 	free(rest);
 	free(buffer);
@@ -84,13 +84,13 @@ char *ft_rest(int fd, char *rest)
 	
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
-		return (free(&rest, NULL));
+		return (ft_free(&rest, NULL));
 	bytes = 1;
 	while (bytes > 0 && !ft_find(rest, '\n'))
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
 		if (bytes < 0)
-			return (free(&rest, &buffer));
+			return (ft_free(&rest, &buffer));
 		buffer[bytes] = '\0';
 		tmp = rest;
 		rest = ft_strjoin(rest, buffer);
