@@ -5,12 +5,12 @@
 int main()
 {
     char *line;
-    // int fd = open("test.txt", O_RDONLY);
-    while ((line = get_next_line(0)) != NULL)
+    int fd = open("test.txt", O_RDONLY);
+    while ((line = get_next_line(fd)) != NULL)
     {
         printf("%s", line);
         free(line);
     }
-    // close(fd);
+    close(fd);
     return(0);
 }

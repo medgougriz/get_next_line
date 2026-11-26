@@ -1,0 +1,5 @@
+write with hex => :%!xxd
+test => 00000000: 6865 6c6c 6f00 7465 7374
+change from hex to text => :%!xxd -r
+
+

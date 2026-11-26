@@ -6,41 +6,91 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:36:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/24 18:55:48 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/25 20:03:07 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char *get_next_line(int fd)
+char *ft_strnewline(const char *s)
 {
-	static char *rest;
+	char *p;
+	size_t	i;
+	size_t	j;
+
+	if (!s || s[0] == '\0')
+		return (NULL);
+	i = 0;
+	while (s[i] && s[i] != '\n')
+	{
+		i++;
+	}
+	if (s[i] == '\n')
+		i++;
+	p = malloc((i * sizeof(char))+ 1);
+	if (!p)
+		return (NULL);
+	j = 0;
+	while (j < i)
+	{
+		p[j] = s[j];
+		j++;
+	}
+	p[j] = '\0';
+	return (p);
+}
+
+char *ft_newrest(char *s)
+{
+	size_t i;
+	size_t j;
+	char *p;
+
+	p = NULL;
+	if (!s)
+		return (NULL);
+	i = 0;
+	while (s[i] && s[i] != '\n')
+		i++;
+	if (s[i] == '\n')
+		i++;
+	if (s[i])
+	{
+		p = malloc(((ft_strlen(s) - i) * sizeof(char)) + 1);
+		if (p)
+		{
+			j = 0;
+			while (s[i])
+				p[j++] = s[i++];
+			p[j] = '\0';
+		}
+	}
+	free(s);
+	return (p);
+}
+
+char *ft_free(char *rest, char *buffer)
+{
+	free(rest);
+	free(buffer);
+	return(NULL);
+}
+
+char *ft_rest(int fd, char *rest)
+{
 	ssize_t	bytes;
-	char *line;
 	char *buffer;
 	char *tmp;
-
-	line = NULL;
-	if (fd < 0 || BUFFER_SIZE <= 0)
-		return(NULL);
+	
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
-		return (NULL);
+		return (free(&rest, NULL));
 	bytes = 1;
 	while (bytes > 0 && !ft_find(rest, '\n'))
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
-		if (bytes <= 0)
-		{
-			if (bytes < 0)
-			{
-				free(buffer);
-				free(rest);
-				rest = NULL;
-				return (NULL);
-			}
-			break;
-		}
+		if (bytes < 0)
+			return (free(&rest, &buffer));
 		buffer[bytes] = '\0';
 		tmp = rest;
 		rest = ft_strjoin(rest, buffer);
@@ -49,6 +99,20 @@ char *get_next_line(int fd)
 			break;
 	}
 	free(buffer);
+	return (rest);
+}
+
+char *get_next_line(int fd)
+{
+	static char *rest;
+	char *line;
+
+	line = NULL;
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return(NULL);
+	rest = ft_rest(fd, rest);
+	if (!rest)
+		return(NULL);
 	line = ft_strnewline(rest);
 	rest = ft_newrest(rest);
 	return (line);

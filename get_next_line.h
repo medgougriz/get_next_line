@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:43:19 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/24 19:26:51 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/26 20:12:25 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,14 +17,20 @@
 #include <unistd.h>
 
 #ifndef BUFFER_SIZE
-#define BUFFER_SIZE 42 //4096 reding par cash;
+#define BUFFER_SIZE 42
+
+#endif
+
+#ifndef FD_MAX
+#define FD_MAX 4096
 
 #endif
 
 char *ft_strjoin(char *s1, char *s2);
-char *get_next_line(int fd);
 int ft_find(const char *s, const char c);
+char *get_next_line(int fd);
 char *ft_strnewline(const char *s);
 char *ft_newrest(char *s);
+size_t  ft_strlen(const char *s);
 
 #endif
