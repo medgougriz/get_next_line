@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:43:19 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/26 20:26:44 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/26 20:44:16 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,6 @@
 
 #ifndef BUFFER_SIZE
 #define BUFFER_SIZE 42
-
-#endif
-
-#ifndef FD_MAX
-#define FD_MAX 4096
 
 #endif
 

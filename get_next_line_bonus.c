@@ -6,11 +6,11 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:08:13 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/26 20:09:14 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/11/26 21:08:29 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 char *ft_strnewline(const char *s)
 {
@@ -84,13 +84,13 @@ char *ft_rest(int fd, char *rest)
 	
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
-		return (free(&rest, NULL));
+		return (ft_free(rest, NULL));
 	bytes = 1;
 	while (bytes > 0 && !ft_find(rest, '\n'))
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
 		if (bytes < 0)
-			return (free(&rest, &buffer));
+			return (ft_free(rest, buffer));
 		buffer[bytes] = '\0';
 		tmp = rest;
 		rest = ft_strjoin(rest, buffer);
@@ -104,16 +104,15 @@ char *ft_rest(int fd, char *rest)
 
 char *get_next_line(int fd)
 {
-	static char *rest;
+	static char *rest[FD_MAX];
 	char *line;
 
-	line = NULL;
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0 || fd >= FD_MAX ||BUFFER_SIZE <= 0)
 		return(NULL);
-	rest = ft_rest(fd, rest);
-	if (!rest)
+	rest[fd] = ft_rest(fd, rest[fd]);
+	if (!rest[fd])
 		return(NULL);
-	line = ft_strnewline(rest);
-	rest = ft_newrest(rest);
+	line = ft_strnewline(rest[fd]);
+	rest[fd] = ft_newrest(rest[fd]);
 	return (line);
 }
