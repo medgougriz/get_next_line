@@ -20,17 +20,17 @@ The goal of the project is to learn about **static variables**, **file descripto
 
 | File | Content |
 |---|---|
-| `get_next_line.h` | Includes, `BUFFER_SIZE` default value, prototypes |
-| `get_next_line.c` | `get_next_line`, `ft_read_pending`, `ft_extract_line`, `ft_trim_pending`, `ft_free` |
-| `get_next_line_utils.c` | `ft_strlen`, `ft_find`, `ft_strjoin` |
+| `get_next_line.h` | Includes (`stdlib.h`, `unistd.h`), `BUFFER_SIZE` default value, prototypes |
+| `get_next_line.c` | `get_next_line`, `ft_pending`, `ft_strnewline`, `ft_newpending`, `ft_free` |
+| `get_next_line_utils.c` | `ft_strlen`, `ft_strjoin`, `ft_find` (plus static helpers `ft_strdup`, `ft_add`) |
 
 **Bonus**
 
 | File | Content |
 |---|---|
-| `get_next_line_bonus.h` | Header for the bonus |
-| `get_next_line_bonus.c` | Same logic, supports **several file descriptors** at once |
-| `get_next_line_utils_bonus.c` | Helper functions |
+| `get_next_line_bonus.h` | Includes (`stdlib.h`, `unistd.h`), `BUFFER_SIZE` and `FD_MAX` macros, prototypes |
+| `get_next_line_bonus.c` | `get_next_line` (supports **multiple file descriptors** via `static char *pending[FD_MAX]`), `ft_pending`, `ft_strnewline`, `ft_newpending`, `ft_free` |
+| `get_next_line_utils_bonus.c` | `ft_strlen`, `ft_strjoin`, `ft_find` (plus static helpers `ft_strdup`, `ft_add`) |
 
 ## Instructions
 
@@ -48,7 +48,7 @@ Bonus part:
 cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line_bonus.c get_next_line_utils_bonus.c main.c -o gnl_bonus
 ```
 
-`BUFFER_SIZE` can be any positive value (1, 42, 9999, 10000000...). If it is not defined at compile time, the header sets a default value.
+`BUFFER_SIZE` can be any positive value (1, 42, 100, ...). If it is not defined at compile time, the header sets a default value.
 
 ### Execution
 
@@ -72,6 +72,12 @@ int main(void)
 	{
 		printf("%s", line);
 		free(line);
+	}
+	if (read(fd, 0, 0) < 0)
+	{
+    	free(pending);
+    	pending = NULL;
+    	return (NULL);
 	}
 	close(fd);
 	return (0);
@@ -124,9 +130,9 @@ Each fd has its own leftover text, so you can read `fd1`, then `fd2`, then `fd1`
 - `man 2 read`, `man 3 malloc`, `man 3 free`
 
 ### Videos
-- [TITLE / TOPIC of video 1](https://www.youtube.com/watch?v=o9iZucYSkQA)
-- [TITLE / TOPIC of video 2](https://www.youtube.com/watch?v=rW_NV6rf0rM)
-- [TITLE / TOPIC of video 3](https://www.youtube.com/watch?v=uA06HG7FbEc)
+- [Understanding File Descriptors in Unix/Linux — You Suck at Programming](https://www.youtube.com/watch?v=o9iZucYSkQA)
+- [What's behind a file descriptor in Linux? Also, i/o redirection with dup2 — Chris Kanich](https://www.youtube.com/watch?v=rW_NV6rf0rM)
+- [File Descriptors: How Linux Tracks Open Files — Beast Yt Tutorials](https://www.youtube.com/watch?v=uA06HG7FbEc)
 
 ### Use of AI
 

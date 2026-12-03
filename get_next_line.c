@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:36:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/03 19:18:44 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/03 21:29:20 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ char	*ft_strnewline(const char *s)
 	return (p);
 }
 
-char	*ft_newpending(char *s)
+char	*ft_rest(char *s)
 {
 	size_t	i;
 	size_t	j;
@@ -82,7 +82,7 @@ char	*ft_free(char **pending, char **buffer)
 	return (NULL);
 }
 
-char	*ft_pending(int fd, char *pending)
+char	*ft_reading(int fd, char *pending)
 {
 	ssize_t	bytes;
 	char	*buffer;
@@ -119,12 +119,12 @@ char	*get_next_line(int fd)
 	line = NULL;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	pending = ft_pending(fd, pending);
+	pending = ft_reading(fd, pending);
 	if (!pending)
 		return (NULL);
 	line = ft_strnewline(pending);
 	if (!line)
 		return (NULL);
-	pending = ft_newpending(pending);
+	pending = ft_rest(pending);
 	return (line);
 }
