@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:08:16 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/26 21:07:57 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/03 16:45:18 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-static char *ft_strdup(const char *s)
+static char	*ft_strdup(const char *s)
 {
-	char *p;
+	char	*p;
 	size_t	len;
 
 	if (!s)
@@ -46,7 +46,7 @@ static char *ft_strdup(const char *s)
 	return (p);
 }
 
-static char *ft_add(char *p, char *s1, char *s2)
+static char	*ft_add(char *p, char *s1, char *s2)
 {
 	size_t	i;
 	size_t	j;
@@ -70,17 +70,17 @@ static char *ft_add(char *p, char *s1, char *s2)
 	return (p);
 }
 
-char *ft_strjoin(char *s1, char *s2)
+char	*ft_strjoin(char *s1, char *s2)
 {
 	size_t	len;
-	char *p;
+	char	*p;
 
 	if (!s1 && !s2)
 		return (NULL);
 	if (!s1)
-		return(ft_strdup(s2));
+		return (ft_strdup(s2));
 	if (!s2)
-		return(ft_strdup(s1));
+		return (ft_strdup(s1));
 	len = ft_strlen(s1) + ft_strlen(s2);
 	p = malloc(((len) * sizeof(char) + 1));
 	if (!p)
@@ -88,7 +88,7 @@ char *ft_strjoin(char *s1, char *s2)
 	return (ft_add(p, s1, s2));
 }
 
-int ft_find(const char *s, const char c)
+int	ft_find(const char *s, const char c)
 {
 	size_t	i;
 
