@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:08:13 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/07 10:38:53 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:42:20 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,7 +123,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	line = ft_strnewline(pending[fd]);
 	if (!line)
-		return (ft_free(&pending,NULL));
+		return (ft_free(&pending, NULL));
 	pending[fd] = ft_rest(pending[fd]);
 	return (line);
 }
