@@ -73,12 +73,6 @@ int main(void)
 		printf("%s", line);
 		free(line);
 	}
-	if (read(fd, 0, 0) < 0)
-	{
-    	free(pending);
-    	pending = NULL;
-    	return (NULL);
-	}
 	close(fd);
 	return (0);
 }
@@ -117,7 +111,7 @@ Each fd has its own leftover text, so you can read `fd1`, then `fd2`, then `fd1`
 
 ## Resources
 
-- `man read`, `man malloc`, `man free`
+- `man 2 read`, `man 3 malloc`, `man 3 free`
 
 ### Books
 - W. Richard Stevens and Stephen A. Rago, *Advanced Programming in the UNIX Environment*, 3rd Edition, Addison-Wesley, 2013. The File I/O chapter covers `read`, file descriptors and buffering.
