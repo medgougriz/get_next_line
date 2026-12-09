@@ -21,7 +21,7 @@ The goal of the project is to learn about **static variables**, **file descripto
 | File | Content |
 |---|---|
 | `get_next_line.h` | Includes (`stdlib.h`, `unistd.h`), `BUFFER_SIZE` default value, prototypes |
-| `get_next_line.c` | `get_next_line`, `ft_pending`, `ft_strnewline`, `ft_newpending`, `ft_free` |
+| `get_next_line.c` | `get_next_line`, `ft_reading`, `ft_strnewline`, `ft_rest`, `ft_free` |
 | `get_next_line_utils.c` | `ft_strlen`, `ft_strjoin`, `ft_find` (plus static helpers `ft_strdup`, `ft_add`) |
 
 **Bonus**
@@ -29,7 +29,7 @@ The goal of the project is to learn about **static variables**, **file descripto
 | File | Content |
 |---|---|
 | `get_next_line_bonus.h` | Includes (`stdlib.h`, `unistd.h`), `BUFFER_SIZE` and `FD_MAX` macros, prototypes |
-| `get_next_line_bonus.c` | `get_next_line` (supports **multiple file descriptors** via `static char *pending[FD_MAX]`), `ft_pending`, `ft_strnewline`, `ft_newpending`, `ft_free` |
+| `get_next_line_bonus.c` | `get_next_line` (supports **multiple file descriptors** via `static char *pending[FD_MAX]`), `ft_reading`, `ft_strnewline`, `ft_rest`, `ft_free` |
 | `get_next_line_utils_bonus.c` | `ft_strlen`, `ft_strjoin`, `ft_find` (plus static helpers `ft_strdup`, `ft_add`) |
 
 ## Instructions
@@ -84,9 +84,9 @@ int main(void)
 
 The algorithm keeps the text that was read but not yet returned in a **static variable** (`pending`). Each call does three steps:
 
-1. **Read**: `ft_read_pending` calls `read()` with a buffer of `BUFFER_SIZE` bytes and appends the result to `pending` (with `ft_strjoin`), and repeats until `pending` contains a `\n` or `read()` returns `0` (EOF).
-2. **Extract**: `ft_extract_line` allocates a new string and copies `pending` up to and including the first `\n`.
-3. **Trim**: `ft_trim_pending` allocates a new string with what follows the `\n`, frees the old `pending`, and stores the new one for the next call. If nothing is left, it returns `NULL`.
+1. **Read**: `ft_reading` calls `read()` with a buffer of `BUFFER_SIZE` bytes and appends the result to `pending` (with `ft_strjoin`), and repeats until `pending` contains a `\n` or `read()` returns `0` (EOF).
+2. **Extract**: `ft_strnewline` allocates a new string and copies `pending` up to and including the first `\n`.
+3. **Trim**: `ft_rest` allocates a new string with what follows the `\n`, frees the old `pending`, and stores the new one for the next call. If nothing is left, it returns `NULL`.
 
 ### Why a static variable?
 

@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:08:13 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/07 10:42:20 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:18:10 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,15 +38,13 @@ char	*ft_strnewline(const char *s)
 	return (p);
 }
 
-char	*ft_rest(char *s)
+char	*ft_rest(char *s, int *err)
 {
 	size_t	i;
 	size_t	j;
 	char	*p;
 
 	p = NULL;
-	if (!s)
-		return (NULL);
 	i = 0;
 	while (s[i] && s[i] != '\n')
 		i++;
@@ -55,7 +53,9 @@ char	*ft_rest(char *s)
 	if (s[i])
 	{
 		p = malloc(((ft_strlen(s) - i) * sizeof(char)) + 1);
-		if (p)
+		if (!p)
+			*err = 1;
+		else
 		{
 			j = 0;
 			while (s[i])
@@ -115,7 +115,10 @@ char	*get_next_line(int fd)
 {
 	static char	*pending[FD_MAX];
 	char		*line;
+	int			err;
 
+	line = NULL;
+	err = 0;
 	if (fd < 0 || fd >= FD_MAX || BUFFER_SIZE <= 0)
 		return (NULL);
 	pending[fd] = ft_reading(fd, pending[fd]);
@@ -123,7 +126,12 @@ char	*get_next_line(int fd)
 		return (NULL);
 	line = ft_strnewline(pending[fd]);
 	if (!line)
-		return (ft_free(&pending, NULL));
-	pending[fd] = ft_rest(pending[fd]);
+		return (ft_free(&pending[fd], NULL));
+	pending[fd] = ft_rest(pending[fd], &err);
+	if (err)
+	{
+		free(line);
+		return (NULL);
+	}
 	return (line);
 }
