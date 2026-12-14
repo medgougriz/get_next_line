@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:43:53 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/08 21:09:37 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:23:49 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,14 @@
 
 # ifndef FD_MAX
 #  define FD_MAX 1048576
+# endif
+
+# undef SIZE
+
+# if FD_MAX <= 0 || FD_MAX > 1048576
+#  define SIZE 1
+# else
+#  define SIZE FD_MAX
 # endif
 
 char	*ft_strjoin(char *s1, char *s2);

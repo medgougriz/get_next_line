@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:08:13 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/09 15:18:10 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:34:00 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,13 +113,13 @@ char	*ft_reading(int fd, char *pending)
 
 char	*get_next_line(int fd)
 {
-	static char	*pending[FD_MAX];
+	static char	*pending[SIZE];
 	char		*line;
 	int			err;
 
 	line = NULL;
 	err = 0;
-	if (fd < 0 || fd >= FD_MAX || BUFFER_SIZE <= 0)
+	if (fd < 0 || fd >= FD_MAX || BUFFER_SIZE <= 0 || FD_MAX > 1048576)
 		return (NULL);
 	pending[fd] = ft_reading(fd, pending[fd]);
 	if (!pending[fd])

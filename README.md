@@ -109,6 +109,8 @@ static char *pending[FD_SETSIZE];
 
 Each fd has its own leftover text, so you can read `fd1`, then `fd2`, then `fd1` again without losing your position in either file. The logic is otherwise identical to the mandatory part, only indexed with `pending[fd]`.
 
+**Note:** The maximum supported `FD_MAX` is **1048576**; if it is set higher (or to 0 or less), `get_next_line` returns `NULL`.
+
 ## Resources
 
 - `man 2 read`, `man 3 malloc`, `man 3 free`
